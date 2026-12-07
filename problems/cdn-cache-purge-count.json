@@ -1,0 +1,149 @@
+{
+  "id": "cdn-cache-purge-count",
+  "title": "CDN 캐시 정리 수 계산",
+  "difficulty": "easy",
+  "tags": [
+    "recursion",
+    "networking"
+  ],
+  "statement": "CDN 네트워크에서 캐시 정리 작업을 수행할 때, 특정 리소스의 캐시가 여러 CDN 노드에 분산되어 있을 수 있습니다. 각 노드는 독립적으로 요청을 처리하며, 캐시가 존재하는 경우에만 정리가 수행됩니다. 주어진 리소스 ID 목록과 각 노드에서 해당 리소스가 캐시되어 있는지 여부를 기반으로, 캐시가 정리된 총 노드 수를 계산해야 합니다. 입력은 각 노드의 상태를 나타내는 배열이며, true는 해당 노드에 캐시가 존재함을 의미합니다. 재귀적 방법을 사용하여 이 문제를 해결하세요. 입력 크기: 0 ≤ 노드 수 ≤ 1000.",
+  "functionName": "cdnCachePurgeCount",
+  "params": [
+    {
+      "name": "nodes",
+      "type": "boolean[]"
+    }
+  ],
+  "returnType": "number",
+  "starterCode": {
+    "javascript": "function cdnCachePurgeCount(nodes) {\n  // 여기에 코드를 작성하세요\n}\n",
+    "typescript": "function cdnCachePurgeCount(nodes: boolean[]): number {\n  // 여기에 코드를 작성하세요\n}\n",
+    "python": "def cdnCachePurgeCount(nodes: list[bool]) -> int:\n    # 여기에 코드를 작성하세요\n    pass\n"
+  },
+  "examples": [
+    {
+      "input": [
+        [
+          true,
+          false,
+          true
+        ]
+      ],
+      "expected": 2,
+      "explanation": "3개의 노드 중 2개가 캐시를 가지고 있어, 캐시 정리가 2번 수행됩니다."
+    },
+    {
+      "input": [
+        []
+      ],
+      "expected": 0,
+      "explanation": "노드가 없으므로 캐시 정리는 0번 수행됩니다."
+    },
+    {
+      "input": [
+        [
+          false,
+          false,
+          false
+        ]
+      ],
+      "expected": 0,
+      "explanation": "모든 노드가 캐시를 가지고 있지 않으므로 캐시 정리는 0번 수행됩니다."
+    }
+  ],
+  "tests": [
+    {
+      "input": [
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          false,
+          false,
+          false
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          true,
+          false,
+          false
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        [
+          true,
+          true,
+          false
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "input": [
+        [
+          false
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          true
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        []
+      ],
+      "expected": 0
+    }
+  ],
+  "hints": [
+    "리소스가 캐시되어 있는 노드만 계산해야 합니다.",
+    "재귀 함수는 배열의 첫 번째 요소를 확인하고, 나머지 요소에 대해 재귀적으로 호출됩니다.",
+    "기저 조건은 배열이 빈 경우입니다."
+  ],
+  "solution": "function cdnCachePurgeCount(nodes) { if (nodes.length === 0) return 0; return (nodes[0] ? 1 : 0) + cdnCachePurgeCount(nodes.slice(1)); }",
+  "createdAt": "2026-12-06",
+  "source": "ollama/qwen3:14b",
+  "judge": {
+    "difficulty": "easy",
+    "algorithm": "재귀를 이용한 배열의 순차 처리",
+    "reason": "배열을 재귀적으로 탐색하며 true인 요소의 개수를 누적하는 간단한 접근법을 사용함",
+    "crossChecked": true
+  }
+}
