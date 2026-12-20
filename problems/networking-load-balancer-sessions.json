@@ -1,0 +1,362 @@
+{
+  "id": "networking-load-balancer-sessions",
+  "title": "로드 밸런서 세션 분산 계산",
+  "difficulty": "easy",
+  "tags": [
+    "matrix",
+    "networking"
+  ],
+  "statement": "하이브리드 클라우드 환경에서 로드 밸런서는 여러 서버에 요청을 분산시키며, 각 요청은 특정 서버에 할당됩니다. 당신은 로드 밸런서의 현재 상태를 나타내는 2D 행렬을 제공받고, 각 행은 서버를, 각 열은 시간 슬라이드를 나타냅니다. 행렬의 각 요소는 해당 서버에 할당된 세션 수를 나타냅니다. 당신의 임무는 각 시간 슬라이드에서 세션 수가 가장 높은 서버의 세션 수를 합산하여, 전체 시간 슬라이드에서의 최대 세션 분산 지표를 계산하는 것입니다. 행렬의 크기는 최대 100x100이며, 값은 0 이상의 정수입니다.",
+  "functionName": "calculateMaxSessionSpread",
+  "params": [
+    {
+      "name": "matrix",
+      "type": "number[][]"
+    }
+  ],
+  "returnType": "number",
+  "starterCode": {
+    "javascript": "function calculateMaxSessionSpread(matrix) {\n  // 여기에 코드를 작성하세요\n}\n",
+    "typescript": "function calculateMaxSessionSpread(matrix: number[][]): number {\n  // 여기에 코드를 작성하세요\n}\n",
+    "python": "def calculateMaxSessionSpread(matrix: list[list[int]]) -> int:\n    # 여기에 코드를 작성하세요\n    pass\n"
+  },
+  "examples": [
+    {
+      "input": [
+        [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            4,
+            1,
+            5
+          ],
+          [
+            3,
+            2,
+            2
+          ]
+        ]
+      ],
+      "expected": 12,
+      "explanation": "시간 슬라이드 0: 4, 시간 슬라이드 1: 5, 시간 슬라이드 2: 5 → 총합 14"
+    },
+    {
+      "input": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "expected": 0,
+      "explanation": "모든 시간 슬라이드에서 세션 수가 0 → 총합 0"
+    }
+  ],
+  "tests": [
+    {
+      "input": [
+        [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            4,
+            1,
+            5
+          ],
+          [
+            3,
+            2,
+            2
+          ]
+        ]
+      ],
+      "expected": 12
+    },
+    {
+      "input": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      ],
+      "expected": 15
+    },
+    {
+      "input": [
+        [
+          [
+            10
+          ]
+        ]
+      ],
+      "expected": 10
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ]
+      ],
+      "expected": 15
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "input": [
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          [
+            100,
+            200
+          ],
+          [
+            300,
+            400
+          ]
+        ]
+      ],
+      "expected": 700
+    },
+    {
+      "input": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      ],
+      "expected": 11
+    },
+    {
+      "input": [
+        [
+          [
+            1
+          ]
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        [
+          [
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            5
+          ]
+        ]
+      ],
+      "expected": 15
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "input": [
+        [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        ]
+      ],
+      "expected": 55
+    },
+    {
+      "input": [
+        [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            4,
+            5
+          ]
+        ]
+      ],
+      "expected": 12
+    },
+    {
+      "input": [
+        [
+          [
+            10,
+            20
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            50,
+            60
+          ]
+        ]
+      ],
+      "expected": 110
+    }
+  ],
+  "hints": [
+    "각 시간 슬라이드에서 최대 세션 수를 찾고, 이를 모두 더하세요.",
+    "행렬의 열을 순회하면서 각 열에서의 최대 값을 추출하세요.",
+    "예를 들어, [[2,3,1],[4,1,5],[3,2,2]]의 첫 번째 열은 [2,4,3] → 최대는 4, 두 번째는 [3,1,2] → 최대는 3, 세 번째는 [1,5,2] → 최대는 5 → 총합 4+3+5=12"
+  ],
+  "solution": "function calculateMaxSessionSpread(matrix) { let total = 0; for (let col = 0; col < matrix[0].length; col++) { let maxInCol = 0; for (let row = 0; row < matrix.length; row++) { if (matrix[row][col] > maxInCol) { maxInCol = matrix[row][col]; } } total += maxInCol; } return total; }",
+  "createdAt": "2026-12-20",
+  "source": "ollama/qwen3:14b",
+  "judge": {
+    "difficulty": "easy",
+    "algorithm": "각 시간 슬라이드에서 열별 최대 세션 수를 계산하고 합산",
+    "reason": "단순한 이중 루프로 각 열의 최대 값을 찾고 누적하는 방식으로, 복잡한 알고리즘 없이 해결 가능",
+    "crossChecked": true
+  }
+}
