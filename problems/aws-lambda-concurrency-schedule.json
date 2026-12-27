@@ -1,0 +1,245 @@
+{
+  "id": "aws-lambda-concurrency-schedule",
+  "title": "람다 함수의 동시성 예약 계산",
+  "difficulty": "medium",
+  "tags": [
+    "dynamic-programming",
+    "aws"
+  ],
+  "statement": "AWS Lambda에서 함수의 동시성 예약을 계산해야 합니다. 각 요청은 특정 시간에 도착하며, 각 요청은 1개의 동시성 슬롯을 필요로 합니다. 요청이 동시에 도착하면, 처리 시간이 더 긴 요청이 우선 처리됩니다. 주어진 요청 목록과 처리 시간에 따라, 동시에 처리 가능한 요청의 최대 수를 계산하세요. 입력은 요청 목록을 나타내는 배열입니다. 각 요청은 'id 시간 처리시간' 형식의 문자열입니다. 예: 'req1 10 20'은 시간 10에 도착하고 처리 시간이 20인 요청을 의미합니다. 예약 시간은 0 이상이며, 처리 시간은 1 이상입니다.",
+  "functionName": "calculateMaxConcurrency",
+  "params": [
+    {
+      "name": "requests",
+      "type": "string[]"
+    }
+  ],
+  "returnType": "number",
+  "starterCode": {
+    "javascript": "function calculateMaxConcurrency(requests) {\n  // 여기에 코드를 작성하세요\n}\n",
+    "typescript": "function calculateMaxConcurrency(requests: string[]): number {\n  // 여기에 코드를 작성하세요\n}\n",
+    "python": "def calculateMaxConcurrency(requests: list[str]) -> int:\n    # 여기에 코드를 작성하세요\n    pass\n"
+  },
+  "examples": [
+    {
+      "input": [
+        [
+          "req1 10 20",
+          "req2 20 15",
+          "req1 30 20"
+        ]
+      ],
+      "expected": 3,
+      "explanation": "시간 10에 도착한 req1과 시간 20에 도착한 req2는 동시에 처리될 수 있습니다. req1은 시간 30에 도착했으므로 req2가 처리된 후에 처리됩니다."
+    },
+    {
+      "input": [
+        [
+          "reqA 5 10",
+          "reqB 5 15",
+          "reqC 5 20"
+        ]
+      ],
+      "expected": 3,
+      "explanation": "reqA, reqB, reqC는 동시에 도착했으나 처리 시간이 다르므로 reqA가 먼저 처리됩니다."
+    },
+    {
+      "input": [
+        [
+          "reqX 1 1"
+        ]
+      ],
+      "expected": 1,
+      "explanation": "단일 요청이므로 동시성은 1입니다."
+    }
+  ],
+  "tests": [
+    {
+      "input": [
+        [
+          "req1 10 20",
+          "req2 20 15",
+          "req1 30 20"
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          "reqA 5 10",
+          "reqB 5 15",
+          "reqC 5 20"
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          "reqX 1 1"
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        [
+          "reqA 1 100",
+          "reqB 2 200",
+          "reqC 3 300"
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          "reqA 1 1",
+          "reqB 1 1",
+          "reqC 1 1"
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          "reqA 1 10",
+          "reqB 2 10",
+          "reqC 3 10"
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          "reqA 1 1",
+          "reqB 1 2",
+          "reqC 1 3"
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "input": [
+        [
+          "reqA 1 1000",
+          "reqB 1 1000",
+          "reqC 1 1000",
+          "reqD 1 1000",
+          "reqE 1 1000",
+          "reqF 1 1000",
+          "reqG 1 1000",
+          "reqH 1 1000",
+          "reqI 1 1000",
+          "reqJ 1 1000",
+          "reqK 1 1000",
+          "reqL 1 1000",
+          "reqM 1 1000",
+          "reqN 1 1000",
+          "reqO 1 1000",
+          "reqP 1 1000",
+          "reqQ 1 1000",
+          "reqR 1 1000",
+          "reqS 1 1000",
+          "reqT 1 1000",
+          "reqU 1 1000",
+          "reqV 1 1000",
+          "reqW 1 1000",
+          "reqX 1 1000",
+          "reqY 1 1000",
+          "reqZ 1 1000"
+        ]
+      ],
+      "expected": 26
+    },
+    {
+      "input": [
+        [
+          "reqA 1 1000",
+          "reqB 1001 1000",
+          "reqC 2001 1000",
+          "reqD 3001 1000",
+          "reqE 4001 1000",
+          "reqF 5001 1000",
+          "reqG 6001 1000",
+          "reqH 7001 1000",
+          "reqI 8001 1000",
+          "reqJ 9001 1000",
+          "reqK 10001 1000",
+          "reqL 11001 1000",
+          "reqM 12001 1000",
+          "reqN 13001 1000",
+          "reqO 14001 1000",
+          "reqP 15001 1000",
+          "reqQ 16001 1000",
+          "reqR 17001 1000",
+          "reqS 18001 1000",
+          "reqT 19001 1000",
+          "reqU 20001 1000",
+          "reqV 21001 1000",
+          "reqW 22001 1000",
+          "reqX 23001 1000",
+          "reqY 24001 1000",
+          "reqZ 25001 1000"
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        [
+          "reqA 1 1",
+          "reqB 2 1",
+          "reqC 3 1",
+          "reqD 4 1",
+          "reqE 5 1",
+          "reqF 6 1",
+          "reqG 7 1",
+          "reqH 8 1",
+          "reqI 9 1",
+          "reqJ 10 1",
+          "reqK 11 1",
+          "reqL 12 1",
+          "reqM 13 1",
+          "reqN 14 1",
+          "reqO 15 1",
+          "reqP 16 1",
+          "reqQ 17 1",
+          "reqR 18 1",
+          "reqS 19 1",
+          "reqT 20 1",
+          "reqU 21 1",
+          "reqV 22 1",
+          "reqW 23 1",
+          "reqX 24 1",
+          "reqY 25 1",
+          "reqZ 26 1"
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "input": [
+        []
+      ],
+      "expected": 0
+    }
+  ],
+  "hints": [
+    "요청을 도착 시간으로 정렬하세요.",
+    "동시에 처리되는 요청을 추적하는 큐를 사용하세요.",
+    "큐의 크기가 최대 동시성을 결정합니다."
+  ],
+  "solution": "function calculateMaxConcurrency(requests) { if (requests.length === 0) return 0; const events = requests.map(r => { const [id, time, duration] = r.split(' ').map(Number); return { time, duration }; }); events.sort((a, b) => a.time - b.time); let maxConcurrency = 0; let currentConcurrency = 0; let endTime = 0; for (const event of events) { if (event.time >= endTime) { currentConcurrency = 1; endTime = event.time + event.duration; } else { currentConcurrency++; endTime = Math.max(endTime, event.time + event.duration); } maxConcurrency = Math.max(maxConcurrency, currentConcurrency); } return maxConcurrency; }",
+  "createdAt": "2026-12-27",
+  "source": "ollama/qwen3:14b",
+  "judge": {
+    "difficulty": "medium",
+    "algorithm": "이벤트를 시간 순으로 정렬하고, 현재 처리 중인 요청 수를 추적하며 최대 동시성을 계산",
+    "reason": "정렬과 단순한 이벤트 처리 로직이 필요하며, 동시성 계산을 위한 조건 분기와 최대값 추적을 포함합니다.",
+    "crossChecked": true
+  }
+}
